@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #05070d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#app canvas {
+  display: block;
+}
+
+.hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(10, 14, 26, 0.78);
+  border: 1px solid rgba(140, 160, 210, 0.25);
+  color: #dce3f2;
+  user-select: none;
+}
+
+.hud h1 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hud-subtitle {
+  font-size: 11px;
+  color: #8fa0c4;
+  margin-top: 2px;
+}
+
+.hud-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hud button {
+  font: inherit;
+  font-size: 12px;
+  color: #dce3f2;
+  background: rgba(80, 110, 180, 0.3);
+  border: 1px solid rgba(140, 160, 210, 0.4);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.hud button:hover {
+  background: rgba(100, 135, 215, 0.45);
+}
+
+.hud-stats {
+  font-size: 11px;
+  color: #a9b7d6;
+  margin-top: 10px;
+  min-height: 14px;
+}
+
+.hud-hint {
+  font-size: 10px;
+  color: #6d7da0;
+  margin-top: 6px;
+}
