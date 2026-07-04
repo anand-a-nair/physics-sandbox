@@ -17,35 +17,40 @@ Create an interactive, educational, and performant 3D physics simulation sandbox
 
 #### 2. Force Simulations
 
+> All force constants below (G, k, μ₀) use tunable simulation units, not real SI values — see [PHYSICS.md — Simulation Units](PHYSICS.md#simulation-units) for why real-world constants are unusable at sandbox scale.
+
 ##### Gravitational Forces
-- [ ] Implement Newton's law of universal gravitation: F = G(m₁m₂)/r²
+- [x] Implement Newton's law of universal gravitation: F = G_SIM(m₁m₂)/r² *(v0.1 — N-body solar-system demo, two-pass velocity Verlet, conservation-law unit tests)*
 - [ ] Global gravity field (uniform or point-source)
-- [ ] Configurable gravitational constant
+- [ ] Configurable gravitational constant, exposed as a UI slider (not hardcoded — see [PHYSICS.md](PHYSICS.md#simulation-units))
 - [ ] Visualization of gravitational field lines
+- **Acceptance criteria**: two default objects placed a few units apart visibly begin orbiting or colliding within 5 seconds of simulated time at 1x speed, with no manual constant tuning by the user.
 
 ##### Electric Forces
 - [ ] Assign charges to objects (positive/negative)
-- [ ] Coulomb's law: F = k(q₁q₂)/r²
+- [ ] Coulomb's law: F = k_SIM(q₁q₂)/r²
 - [ ] Electric field visualization
 - [ ] Charge conservation (optional)
+- **Acceptance criteria**: two same-signed charges accelerate apart, two opposite-signed charges accelerate together; force falls off visibly as objects separate.
 
 ##### Magnetic Forces
 - [ ] Assign magnetic dipole moments
-- [ ] Magnetic field calculations
-- [ ] Force on moving charges (Lorentz force)
+- [ ] Magnetic field calculations (dipole field only — see [PHYSICS.md](PHYSICS.md#3-magnetic-force))
+- [ ] Force on moving charges via the Lorentz force (**v1.0 scope**: only a moving charge feels a force from a dipole's field; stationary dipole-dipole force/torque is **not** v1.0 — see the scope decision in [PHYSICS.md](PHYSICS.md#3-magnetic-force))
 - [ ] Magnetic field visualization
+- **Acceptance criteria**: a charged, moving object passing near a dipole visibly curves; two stationary dipoles with no charged objects nearby correctly exert **no** force on each other in v1.0 (this is expected, not a bug — flag to users via UI copy if they configure that scenario).
 
 ##### Electromagnetic Forces
-- [ ] Combined electric and magnetic effects
-- [ ] Time-varying fields
-- [ ] Radiation effects (optional)
+- [ ] Combined electric and magnetic effects (additive: an object can have both `charge` and feel both electric and magnetic forces simultaneously via the [Force Registry](ARCHITECTURE.md#force-plugin-model) — this needs no new force type beyond what's listed above)
+- [ ] Time-varying fields (v1.1+ — depends on a field/emitter object type not yet designed)
+- [ ] Radiation effects (out of scope entirely — see Non-Goals)
 
 #### 3. Simulation Controls
 - [ ] Play/Pause simulation
 - [ ] Speed control (1x, 2x, 0.5x, etc.)
 - [ ] Step-through mode (frame-by-frame)
 - [ ] Reset simulation
-- [ ] Save/Load simulations
+- [ ] Save/Load simulations — as JSON matching the `SimulationState` shape in [DESIGN.md — State Management](DESIGN.md#9-state-management) (object list + per-force enabled/constant settings + elapsed time). No binary format needed at this scale; JSON keeps saved files human-readable and diffable, which matters for an educational tool where users may want to share or hand-edit a scenario.
 
 #### 4. Visualization
 - [ ] Real-time 3D rendering
@@ -142,9 +147,16 @@ v2.0 (Future)
 - **Browser-based** (WebGL support required)
 - **TypeScript** for type safety
 - **No external physics engines** (custom implementation for learning and optimization)
+- **Learning-first**: this project exists to learn by building — every feature lands with its documentation, following the loop in [LEARNING.md](LEARNING.md). No doc delta, no merge.
+- **Static-deployable**: the app must remain a fully static bundle, runnable locally (`npm run dev`) and deployable to any static host with the same artifact — see [DEPLOYMENT.md](DEPLOYMENT.md) and [DESIGN.md §11](DESIGN.md#11-distribution-model-static-site). No feature may introduce a backend dependency without revisiting that decision first.
 - **MIT License** (open source)
 
 ---
 
+## Document Status
+
+This scope is expected to change as v1.0 development surfaces real constraints — checkboxes here track intent, not a committed contract. When a feature's scope changes materially (e.g., magnetic forces above moving from "full dipole-dipole" to "Lorentz-force-only" during the physics design pass), update the acceptance criteria in place rather than leaving stale checkboxes, so this file stays trustworthy as the single source of truth for "what v1.0 actually does."
+
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system architecture.
 See [PHYSICS.md](PHYSICS.md) for physics equations and formulas.
+See [DESIGN.md](DESIGN.md) for implementation decisions and rationale.
